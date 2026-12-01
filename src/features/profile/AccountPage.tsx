@@ -94,8 +94,10 @@ export function AccountPage() {
       setDeleteStatus('error');
       return;
     }
-    await supabase.auth.signOut({ scope: 'local' });
+    // Leave the account page first so nothing re-requests the deleted profile, then clear
+    // the local session (the server session no longer exists).
     navigate('/account-deleted', { replace: true });
+    await supabase.auth.signOut({ scope: 'local' });
   }
 
   return (
