@@ -728,6 +728,19 @@ export type Database = {
       };
     };
     Functions: {
+      admin_dashboard_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      admin_list_users: {
+        Args: { page_number?: number; search?: string };
+        Returns: {
+          created_at: string;
+          display_name: string;
+          email: string;
+          email_confirmed: boolean;
+          id: string;
+          last_sign_in_at: string;
+          roles: Database['public']['Enums']['app_role'][];
+        }[];
+      };
       delete_my_account: { Args: Record<PropertyKey, never>; Returns: undefined };
       resolve_report: {
         Args: {
