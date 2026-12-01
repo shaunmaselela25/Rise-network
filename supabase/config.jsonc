@@ -500,4 +500,31 @@
       // "format_options": "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":180,\"commaStyle\":\"trailing\"}",
     },
   },
+  // Production overrides for the hosted project (applied with `supabase config push`).
+  // Keeps the hosted project's stronger defaults where they differ from local settings.
+  "remotes": {
+    "production": {
+      "project_id": "xwghedaqybwlocapsjpx",
+      "auth": {
+        "site_url": "https://rise-network-mu.vercel.app",
+        "additional_redirect_urls": ["https://rise-network-mu.vercel.app"],
+        "email": {
+          "max_frequency": "1m0s",
+          "otp_length": 8,
+        },
+        "mfa": {
+          "totp": {
+            "enroll_enabled": true,
+            "verify_enabled": true,
+          },
+        },
+      },
+      "db": {
+        "pooler": {
+          "default_pool_size": 15,
+          "max_client_conn": 200,
+        },
+      },
+    },
+  },
 }
