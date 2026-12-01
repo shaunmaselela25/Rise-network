@@ -103,6 +103,21 @@ export const routes: RouteObject[] = [
           import('../features/manage/staffRoutes').then((m) => ({ Component: m.StaffHomeRoute })),
       },
       {
+        path: 'staff/dashboard',
+        lazy: () =>
+          import('../features/admin/adminRoutes').then((m) => ({ Component: m.DashboardRoute })),
+      },
+      {
+        path: 'staff/users',
+        lazy: () =>
+          import('../features/admin/adminRoutes').then((m) => ({ Component: m.UsersRoute })),
+      },
+      {
+        path: 'staff/audit',
+        lazy: () =>
+          import('../features/admin/adminRoutes').then((m) => ({ Component: m.AuditRoute })),
+      },
+      {
         path: 'staff/learning',
         lazy: () =>
           import('../features/manage/staffRoutes').then((m) => ({

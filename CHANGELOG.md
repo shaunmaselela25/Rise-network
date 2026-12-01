@@ -6,6 +6,18 @@ All notable changes are recorded here. Format based on
 
 ## [Unreleased]
 
+### Added — Phase 5 (administration)
+
+- Staff dashboard with aggregate counts (review queue, reports, rechecks, closing soon,
+  members, content) — `/staff/dashboard`.
+- Users and roles for administrators: search accounts, grant or revoke moderator and
+  administrator roles with confirmation; own roles cannot be changed — `/staff/users`.
+- Audit log viewer for administrators with record-type filter and readable summaries —
+  `/staff/audit`.
+- Daily automatic archiving of listings closed for more than 14 days (pg_cron), recorded in
+  review history.
+- Migration 6; 16 new database tests; admin integration journey.
+
 ## [0.1.0] — 2026-12-01 — first production deployment
 
 ### Added

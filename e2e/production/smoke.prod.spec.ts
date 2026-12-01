@@ -250,3 +250,89 @@ test.describe('signed-in member journey', () => {
     userId = '';
   });
 });
+
+test.describe('administration', () => {
+  const stamp = Date.now();
+  const adminEmail = `prod-smoke-admin-${stamp}@example.com`;
+  const memberEmail = `prod-smoke-member-${stamp}@example.com`;
+  const memberName = `Smoke Member ${stamp}`;
+  const password = 'ProdSmokeTest123';
+  const created: string[] = [];
+  const admin = () => ({
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
+    'Content-Type': 'application/json',
+  });
+
+  test.afterAll(async ({ request }) => {
+    // Deleting the accounts also removes their roles (cascade).
+    for (const id of created) {
+      await request.delete(`${supabaseUrl}/auth/v1/admin/users/${id}`, { headers: admin() });
+    }
+  });
+
+  test('admin sees the dashboard, manages a role, and the change is audited', async ({
+    page,
+    request,
+  }) => {
+    test.skip(!serviceKey, 'PROD_SERVICE_ROLE_KEY not provided');
+    for (const [email, name] of [
+      [adminEmail, `Smoke Admin ${stamp}`],
+      [memberEmail, memberName],
+    ]) {
+      const response = await request.post(`${supabaseUrl}/auth/v1/admin/users`, {
+        headers: admin(),
+        data: {
+          email,
+          password,
+          email_confirm: true,
+          user_metadata: {
+            display_name: name,
+            age_confirmed: true,
+            terms_version: '0.1-draft',
+            privacy_version: '0.1-draft',
+          },
+        },
+      });
+      expect(response.status(), await response.text()).toBe(200);
+      created.push(((await response.json()) as { id: string }).id);
+    }
+    const grant = await request.post(`${supabaseUrl}/rest/v1/user_roles`, {
+      headers: { ...admin(), Prefer: 'return=minimal' },
+      data: { user_id: created[0], role: 'admin' },
+    });
+    expect(grant.status(), await grant.text()).toBe(201);
+
+    const problems = watchForErrors(page);
+    await page.goto('/sign-in');
+    await page.getByRole('textbox', { name: 'Email address' }).fill(adminEmail);
+    await page.getByLabel('Password').fill(password);
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await expect(page).toHaveURL(/\/account$/);
+
+    await page.goto('/staff/dashboard');
+    await expect(page.getByText('Member accounts')).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+
+    await page.goto(`/staff/users?q=${encodeURIComponent(memberEmail)}`);
+    const row = page.getByRole('row', { name: new RegExp(memberName) });
+    const moderatorButton = row.getByRole('button', {
+      name: new RegExp(`moderator role for ${memberName}`, 'i'),
+    });
+    page.once('dialog', (dialog) => void dialog.accept());
+    await moderatorButton.click();
+    await expect(moderatorButton).toHaveAttribute('aria-pressed', 'true');
+    page.once('dialog', (dialog) => void dialog.accept());
+    await moderatorButton.click();
+    await expect(moderatorButton).toHaveAttribute('aria-pressed', 'false');
+
+    await page.goto('/staff/audit?entity=user_roles');
+    await expect(
+      page.getByRole('row', { name: /grant_role.*Granted moderator/ }).first(),
+    ).toBeVisible();
+    await expect(
+      page.getByRole('row', { name: /revoke_role.*Revoked moderator/ }).first(),
+    ).toBeVisible();
+    expect(problems).toEqual([]);
+  });
+});

@@ -195,7 +195,7 @@ select lives_ok(
   'a signed-in member can report a published opportunity');
 
 select throws_ok(
-  $$ select public.resolve_report((select id from public.reports limit 1), 'dismissed') $$,
+  $$ select public.resolve_report((select id from public.reports where details = 'Deadline differs' and status = 'open' limit 1), 'dismissed') $$,
   '42501', null, 'a member cannot resolve reports');
 
 select set_config('request.jwt.claims', '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}', true);
@@ -203,7 +203,7 @@ select is_empty($$ select id from public.reports $$, 'a member cannot see other 
 
 select set_config('request.jwt.claims', '{"sub":"33333333-3333-3333-3333-333333333333","role":"authenticated"}', true);
 select lives_ok(
-  $$ select public.resolve_report((select id from public.reports limit 1), 'actioned', 'Deadline corrected') $$,
+  $$ select public.resolve_report((select id from public.reports where details = 'Deadline differs' and status = 'open' limit 1), 'actioned', 'Deadline corrected') $$,
   'a moderator can resolve a report');
 
 reset role;
