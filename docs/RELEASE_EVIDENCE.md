@@ -54,9 +54,21 @@
 | Production smoke tests (`npm run test:e2e:production`) | **31 passed, 0 failed, 0 skipped — three consecutive runs** (06:56Z, 06:57Z, 06:58Z): 9 public pages without console errors, database-backed directories with axe scan, not-found states, 7 anonymous-access checks (public view readable; profiles, roles, audit log, opportunities, reports, saved items unreadable; no anonymous writes or RPC), password policy, full member journey with account deletion |
 | Production data after smoke tests                      | 0 auth users; 0 rows in all content tables; 16 audit entries from smoke runs (draft deletions and account deletions, non-identifying IDs) — retained by design (append-only)                                                                                                                                                                                                                                   |
 
+## 4a. Phase 5 deployment (same day)
+
+| Item                              | Value                                                                                                                                                                                                                                                                                                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Release commit on `main`          | `a09803f6f7fb40cb6747ae6dd782dac424fb0fdb` (merge of PR #7) — https://github.com/shaunmaselela25/Rise-network/commit/a09803f6f7fb40cb6747ae6dd782dac424fb0fdb                                                                                                                                                        |
+| Database                          | Migration 6 (`20261201100000_admin_tools.sql`) applied with `supabase db push --remote` after a dry run listed only that file; remote history 6/6 matches local; `cron.job` contains `archive-expired-opportunities`; functions `admin_dashboard_stats`, `admin_list_users`, `archive_expired_opportunities` present |
+| CI on PR #7                       | All jobs green (incl. pg_cron migration on a fresh stack)                                                                                                                                                                                                                                                            |
+| Vercel deployment                 | `dpl_3qHRNTtYzMMbEaBAmzu2FGZpuHSq` — Ready, production, created 2026-12-01T07:24:08Z                                                                                                                                                                                                                                 |
+| Production smoke tests            | **32 passed, 0 failed, 0 skipped — three consecutive runs** (07:25Z, 07:26Z, 07:27Z); adds an administration journey (dashboard, grant and revoke moderator via UI, audit entries visible)                                                                                                                           |
+| Production data after smoke tests | All smoke-test accounts removed. One real account (registered through the site at 07:05Z, not created by tests) was left untouched. 0 content rows. Audit log holds 28 entries from smoke runs (draft and account deletions, role grant/revoke), retained by design                                                  |
+| Dependency audit                  | `npm audit --audit-level=high`: 0 vulnerabilities                                                                                                                                                                                                                                                                    |
+
 ## 5. Known limitations and risks at release
 
 See [KNOWN_ISSUES.md](KNOWN_ISSUES.md). Launch blockers for **public** use: KI-018 (email
 delivery), KI-021 (free-plan pausing and no PITR), KI-022 (legal drafts, contact channel,
-Information Officer). Phase 5 (admin dashboard, user/role management UI, audit viewer) is not
-built; roles can be managed with the `set_user_role` database function.
+Information Officer). Phase 5 (admin dashboard, user/role management, audit viewer, daily archiving) is deployed.
+The first administrator must be created once with SQL (DEPLOYMENT.md §9).
