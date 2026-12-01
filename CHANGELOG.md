@@ -6,6 +6,27 @@ All notable changes are recorded here. Format based on
 
 ## [Unreleased]
 
+## [0.1.0] — 2026-12-01 — first production deployment
+
+### Added
+
+- Production infrastructure: Supabase project `rise-network` (eu-west-2) with all migrations;
+  Vercel project with Git deployments of `main`; https://rise-network-mu.vercel.app.
+- `vercel.json` with SPA routing, asset caching and security headers (CSP, HSTS, framing,
+  nosniff, referrer and permissions policies).
+- Production auth configuration via `remotes.production` in `supabase/config.jsonc`.
+- Production smoke test suite (`npm run test:e2e:production`).
+
+### Fixed
+
+- Stale auth updates could restore a signed-out session in the UI (race between auth events);
+  found by production smoke tests.
+- Account deletion no longer re-requests the deleted profile.
+
+### Security
+
+- `cross-spawn` updated to 7.1.2 (GHSA-ghv9-86vm-4v8m, critical, dev dependency).
+
 ### Added — Phase 4 (learning and careers)
 
 - Learning directory with title search (wildcards matched literally) and category, level,

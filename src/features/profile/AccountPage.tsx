@@ -94,6 +94,8 @@ export function AccountPage() {
       setDeleteStatus('error');
       return;
     }
+    // Clear the local session before leaving, so a deleted account is never left signed in
+    // in this browser (the server session no longer exists).
     await supabase.auth.signOut({ scope: 'local' });
     navigate('/account-deleted', { replace: true });
   }

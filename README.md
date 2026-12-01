@@ -6,10 +6,11 @@ RISE NETWORK is a South African community opportunity platform that helps young 
 discover, understand and act on legitimate opportunities for education, skills development,
 careers, mentorship and community participation.
 
-> **Project status: pre-release, Phase 4 (learning and careers).** Phases 0–3 are merged and
-> verified in CI. Phase 4 adds the learning-resource directory, career guides and staff
-> content management. The admin dashboard, user/role management and audit screens
-> (Phase 5) are **not yet built**. Nothing is deployed.
+> **Project status: deployed to production (2026-12-01), pre-launch.**
+> Live at **https://rise-network-mu.vercel.app** (Vercel + Supabase, London region).
+> Phases 0–4 are complete and verified. Public sign-up cannot complete until a custom email
+> (SMTP) provider is configured (KI-018). Admin dashboard, user/role management and audit
+> screens (Phase 5) are not yet built. See [docs/RELEASE_EVIDENCE.md](docs/RELEASE_EVIDENCE.md).
 > See [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md).
 
 ## Features
@@ -75,6 +76,7 @@ user an administrator, see [docs/DATA_MODEL.md §8](docs/DATA_MODEL.md#8-seed-da
 | `npm run test:e2e`                | Playwright end-to-end tests (run `npx playwright install chromium` once) |
 | `npm run test:db`                 | Database (pgTAP) tests against the local Supabase stack                  |
 | `npm run test:e2e:integration`    | Auth journey against local Supabase (see docs/TESTING.md for env setup)  |
+| `npm run test:e2e:production`     | Smoke tests against the live site (see docs/DEPLOYMENT.md §8)            |
 | `npm run check`                   | All gates except e2e                                                     |
 
 ## Project structure
@@ -93,7 +95,7 @@ docs/           product, architecture, security, privacy, testing, operations do
 
 ## Deployment
 
-Not deployed. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Production: https://rise-network-mu.vercel.app (Vercel, auto-deploys `main`). Database and auth: Supabase project `rise-network` (eu-west-2). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Known limitations
 

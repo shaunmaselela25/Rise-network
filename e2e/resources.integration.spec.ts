@@ -118,6 +118,9 @@ test('staff manage learning resources and career guides; the public sees only pu
   await staff.getByRole('link', { name: guideTitle }).click();
   await staff.getByRole('combobox', { name: 'Status' }).selectOption('archived');
   await staff.getByRole('button', { name: 'Save' }).click();
+  // Wait for the save to complete before checking the public page.
+  await expect(staff).toHaveURL(/\/staff\/careers\?saved=1$/);
+  await expect(staff.getByRole('row', { name: new RegExp(guideTitle) })).toContainText('Archived');
   await visitor.goto(`/careers/${guideSlug}`);
   await expect(visitor.getByRole('heading', { name: 'Guide not found' })).toBeVisible();
 });

@@ -37,9 +37,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setState({ status: 'unavailable', session: null, roles: [] });
           return;
         }
+        // Auth events can arrive while an earlier event is still loading roles. Only the
+        // most recent event may update state; otherwise a slow "signed in" update could
+        // overwrite a newer "signed out" one.
+        let latest = 0;
         const apply = async (session: Session | null) => {
+          const sequence = ++latest;
           const roles = await loadRoles(supabase, session);
-          if (active) setState({ status: session ? 'signed_in' : 'signed_out', session, roles });
+          if (active && sequence === latest) {
+            setState({ status: session ? 'signed_in' : 'signed_out', session, roles });
+          }
         };
         const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
           // Defer: calling Supabase inside this callback can deadlock the auth client.
