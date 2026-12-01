@@ -8,22 +8,21 @@ careers, mentorship and community participation.
 
 > **Project status: deployed to production (2026-12-01), pre-launch.**
 > Live at **https://rise-network-mu.vercel.app** (Vercel + Supabase, London region).
-> Phases 0–4 are complete and verified. Public sign-up cannot complete until a custom email
-> (SMTP) provider is configured (KI-018). Admin dashboard, user/role management and audit
-> screens (Phase 5) are not yet built. See [docs/RELEASE_EVIDENCE.md](docs/RELEASE_EVIDENCE.md).
+> Phases 0–5 are complete. Public sign-up cannot complete until a custom email (SMTP)
+> provider is configured (KI-018). See [docs/RELEASE_EVIDENCE.md](docs/RELEASE_EVIDENCE.md).
 > See [docs/PRODUCT_ROADMAP.md](docs/PRODUCT_ROADMAP.md).
 
 ## Features
 
-| Feature                                                                                                                                                                        | Status                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- |
-| Responsive, accessible app shell (navigation, skip link, focus management, 404, error page)                                                                                    | Implemented, tested                                         |
-| Home, About, Contact, draft Privacy notice and Terms of use                                                                                                                    | Implemented, tested                                         |
-| Learning directory (search, category, level, format, cost filters) and career guides by topic; staff create, edit, publish and archive both                                    | Implemented, tested (unit, component, integration e2e, axe) |
-| Accounts: register (18+), confirm email, sign in/out, password reset, profile, delete account                                                                                  | Implemented, tested (unit, component, integration e2e)      |
-| Database: schema, RLS, roles, audit log, moderation/report/role functions                                                                                                      | Implemented, tested (70 pgTAP tests)                        |
-| Opportunity directory (search, filters, pagination), detail pages, submission and editing, moderation queue and decisions, saved opportunities with progress tracking, reports | Implemented, tested (unit, component, integration e2e, axe) |
-| Admin dashboard, reports and audit screens                                                                                                                                     | Not started (Phase 5) — database layer exists               |
+| Feature                                                                                                                                                                        | Status                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Responsive, accessible app shell (navigation, skip link, focus management, 404, error page)                                                                                    | Implemented, tested                                          |
+| Home, About, Contact, draft Privacy notice and Terms of use                                                                                                                    | Implemented, tested                                          |
+| Learning directory (search, category, level, format, cost filters) and career guides by topic; staff create, edit, publish and archive both                                    | Implemented, tested (unit, component, integration e2e, axe)  |
+| Accounts: register (18+), confirm email, sign in/out, password reset, profile, delete account                                                                                  | Implemented, tested (unit, component, integration e2e)       |
+| Database: schema, RLS, roles, audit log, moderation/report/role functions                                                                                                      | Implemented, tested (70 pgTAP tests)                         |
+| Opportunity directory (search, filters, pagination), detail pages, submission and editing, moderation queue and decisions, saved opportunities with progress tracking, reports | Implemented, tested (unit, component, integration e2e, axe)  |
+| Admin dashboard (aggregates), user and role management, audit log viewer, daily archiving of closed listings                                                                   | Implemented, tested (pgTAP, component, integration e2e, axe) |
 
 ## Architecture
 
