@@ -105,7 +105,18 @@ policy is enforced, and a full member journey (sign in, profile edit, draft subm
 deletion). The test account is created via the Auth admin API and removed afterwards; one
 `delete_account` audit entry with a non-identifying ID remains by design.
 
-## 9. Custom domain
+## 9. First administrator in production
+
+There is no self-service path to the admin role. Once:
+
+1. Register on the production site with an email address that is a member of the Supabase
+   organisation (only those receive confirmation emails until SMTP is configured — KI-018),
+   and confirm it.
+2. In Supabase Dashboard → SQL Editor (runs as `postgres`):
+   `insert into public.user_roles (user_id, role) select id, 'admin' from auth.users where email = '<your email>';`
+3. Sign out and in again. Further roles are managed at `/staff/users`.
+
+## 10. Custom domain
 
 None configured. To add one: Vercel → Project → Settings → Domains, then update the Supabase
 site URL/redirect URLs (`remotes.production` in `supabase/config.jsonc`) and push.

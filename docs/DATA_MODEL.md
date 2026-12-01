@@ -94,13 +94,16 @@ will flag it as a "security definer view"; this is intentional and covered by te
 
 ## 4. Workflow functions (RPC)
 
-| Function                                             | Who              | Effect                                                                                                                                 |
-| ---------------------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `submit_opportunity(id)`                             | Owner            | draft / changes_requested → pending_review                                                                                             |
-| `review_opportunity(id, action, note, verification)` | Moderator, admin | request_changes, reject, publish, unpublish, archive, set_verification. Writes a review record and audit entry in the same transaction |
-| `resolve_report(id, outcome, note)`                  | Moderator, admin | open → dismissed/actioned; audited                                                                                                     |
-| `set_user_role(user, role, grant)`                   | Admin            | Grant/revoke role; not own; audited                                                                                                    |
-| `delete_my_account()`                                | Signed-in user   | Deletes auth user (cascades); last admin refused                                                                                       |
+| Function                                             | Who                       | Effect                                                                                                                                 |
+| ---------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `submit_opportunity(id)`                             | Owner                     | draft / changes_requested → pending_review                                                                                             |
+| `review_opportunity(id, action, note, verification)` | Moderator, admin          | request_changes, reject, publish, unpublish, archive, set_verification. Writes a review record and audit entry in the same transaction |
+| `resolve_report(id, outcome, note)`                  | Moderator, admin          | open → dismissed/actioned; audited                                                                                                     |
+| `set_user_role(user, role, grant)`                   | Admin                     | Grant/revoke role; not own; audited                                                                                                    |
+| `delete_my_account()`                                | Signed-in user            | Deletes auth user (cascades); last admin refused                                                                                       |
+| `admin_dashboard_stats()`                            | Moderator, admin          | Aggregate counts only (no personal data) — migration 6                                                                                 |
+| `admin_list_users(search, page_number)`              | Admin                     | Accounts with email, display name, roles; 50 per page; literal search — migration 6                                                    |
+| `private.archive_expired_opportunities()`            | pg_cron (daily 00:15 UTC) | Archives published listings closed more than 14 days ago; writes review history — migration 6                                          |
 
 ## 5. Access matrix (enforced by RLS + privileges)
 
