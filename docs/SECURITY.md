@@ -38,7 +38,7 @@ links (phishing links in listings); CI/CD and dependencies (supply chain).
 | T2  | Member reads another member's profile or saved items | RLS `user_id = auth.uid()`; RLS tests                                                                                                                                    | Implemented, tested (02, 03: profiles, saved items, reports, consent isolated)                                      |
 | T3  | Submitter publishes own submission                   | Status transitions only via moderator RPC; check constraints                                                                                                             | Implemented in DB, tested (03: members cannot insert/update status or call review RPC); UI Phase 3                  |
 | T4  | Fake opportunity with phishing application link      | Mandatory source, `https://` constraint, human review, verification labels, reports, unpublish                                                                           | DB layer implemented, tested (https constraint, mandatory source, publish requires verification); review UI Phase 3 |
-| T5  | Stored XSS through description fields                | Render as text or sanitised markdown only; no `dangerouslySetInnerHTML` without sanitiser; CSP                                                                           | Plain-text rendering implemented (see T20); CSP Planned (7)                                                         |
+| T5  | Stored XSS through description fields                | Render as text or sanitised markdown only; no `dangerouslySetInnerHTML` without sanitiser; CSP                                                                           | Plain-text rendering (T20) and CSP `script-src 'self'` on production                                                |
 | T6  | `javascript:` URLs in links                          | DB check `^https://`; UI renders only validated URLs                                                                                                                     | DB check implemented, tested (03); UI rendering Phase 3                                                             |
 | T7  | Account enumeration via sign-up / reset              | Generic responses; provider rate limits                                                                                                                                  | Implemented, tested (component tests: generic sign-up, sign-in and reset messages)                                  |
 | T8  | Credential stuffing                                  | Supabase Auth rate limits; strong password policy; optional CAPTCHA                                                                                                      | Implemented: password ≥ 10 chars with letters + digits; Supabase Auth rate limits. CAPTCHA Open                     |
@@ -53,7 +53,7 @@ links (phishing links in listings); CI/CD and dependencies (supply chain).
 | T18 | Query manipulation through search/filter URLs        | Filters parsed with a strict schema (invalid values fall back to defaults); free text sent via PostgREST `websearch` full-text mode; all filtering server-side under RLS | Implemented, tested (unit: tampered params; component: query assertions)                                            |
 | T19 | Service-role key in the browser bundle               | Key never in `VITE_` vars; integration e2e fetches every JS chunk and asserts the key is absent                                                                          | Implemented, tested                                                                                                 |
 | T20 | Rendering user-submitted text as HTML (XSS)          | Descriptions rendered as plain text (`white-space: pre-line`); no `dangerouslySetInnerHTML`; links rendered only if `https://`                                           | Implemented, tested (component: `javascript:` link not rendered)                                                    |
-| T15 | Clickjacking                                         | `frame-ancestors 'none'` / `X-Frame-Options: DENY` at host                                                                                                               | Planned (7)                                                                                                         |
+| T15 | Clickjacking                                         | `frame-ancestors 'none'` / `X-Frame-Options: DENY` at host                                                                                                               | Implemented — `frame-ancestors 'none'` and `X-Frame-Options: DENY` on production (verified 2026-12-01)              |
 
 ### Residual risks
 
@@ -97,7 +97,7 @@ duties). Acceptable for a small team; revisit before scaling moderation (KNOWN_I
 - **Planned:** CI secrets in GitHub Actions encrypted secrets; production secrets in host
   environment settings; key rotation procedure in OPERATIONS.md.
 
-## 6. HTTP security headers — Planned (Phase 7, host-dependent)
+## 6. HTTP security headers — Implemented (Vercel, 2026-12-01)
 
 See [DEPLOYMENT.md §4](DEPLOYMENT.md#4-security-headers).
 

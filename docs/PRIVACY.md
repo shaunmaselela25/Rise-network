@@ -39,9 +39,13 @@ age (KNOWN_ISSUES KI-011).
 
 ## 3. Cross-border processing (open decision D-08)
 
-Supabase and hosting providers may store data outside South Africa. POPIA s72 restricts
-transfers; the chosen region and the providers' data-protection terms must be recorded here
-before launch.
+Production personal data (accounts, profiles, saved items, submissions, reports, audit
+log) is stored by Supabase in **eu-west-2 (London, United Kingdom)** — Supabase offers no
+African region (D-08, approved 2026-12-01). Static site files are served by Vercel's global
+edge network; Vercel request logs may be processed outside South Africa. POPIA s72 restricts
+cross-border transfers: the lawful basis (e.g. adequate protection in the recipient country,
+consent, or contractual necessity) and the providers' data-processing terms must be recorded
+here and in the privacy notice after legal review, before public launch (KI-020).
 
 ## 4. Data-subject requests (planned)
 
